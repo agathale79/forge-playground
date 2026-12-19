@@ -41,5 +41,8 @@ class DivisionByZeroError(CalculatorError):
         self.message = "division by zero"
         super().__init__(self.message)
 
+    def __reduce__(self):
+        return (self.__class__, ())
+
     def __str__(self) -> str:
         return self.message
